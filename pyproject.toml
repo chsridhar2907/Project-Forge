@@ -1,0 +1,31 @@
+[project]
+name = "project-forge"
+version = "0.1.0"
+description = "AI-powered autonomous content creation platform"
+readme = "README.md"
+authors = [
+    {name = "Sridhar Chunduri",email = "chsridhar2907@gmail.com"}
+]
+license = "MIT"
+requires-python = ">=3.14,<4.0"
+dependencies = [
+    "fastapi (>=0.139.2,<0.140.0)",
+    "uvicorn (>=0.51.0,<0.52.0)",
+    "sqlalchemy (>=2.0.51,<3.0.0)",
+    "pydantic (>=2.13.4,<3.0.0)",
+    "python-dotenv (>=1.2.2,<2.0.0)",
+    "requests (>=2.34.2,<3.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.1.1,<10.0.0)",
+    "ruff (>=0.15.22,<0.16.0)",
+    "black (>=26.5.1,<27.0.0)",
+    "mypy (>=2.3.0,<3.0.0)"
+]
