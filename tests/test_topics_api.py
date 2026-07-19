@@ -3,12 +3,24 @@
 from fastapi.testclient import TestClient
 
 from apps.api.main import app
+from apps.api.routes.topics import get_topic_service
+from services.connectors.manager import ConnectorManager
+from services.connectors.static import YouTubeStaticConnector
 from services.topic_discovery.models import TopicDiscoveryResponse
+from services.topic_discovery.service import TopicService
+from services.topic_normalization.service import NormalizationService
 
 
 def test_get_topics_returns_the_documented_contract() -> None:
     """The topics endpoint returns a successful, schema-valid topic response."""
-    response = TestClient(app).get("/topics/")
+    app.dependency_overrides[get_topic_service] = lambda: TopicService(
+        connector_manager=ConnectorManager(connectors=(YouTubeStaticConnector(),)),
+        normalization_service=NormalizationService(),
+    )
+    try:
+        response = TestClient(app).get("/topics/")
+    finally:
+        app.dependency_overrides.clear()
 
     assert response.status_code == 200
 

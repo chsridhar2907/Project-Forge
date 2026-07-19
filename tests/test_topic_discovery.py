@@ -1,17 +1,18 @@
 """Unit tests for the Sprint 1 topic discovery implementation."""
 
-from services.topic_discovery.models import Topic
-from services.topic_discovery.providers import (
-    NewsProvider,
-    RedditProvider,
-    YouTubeProvider,
+from services.connectors.manager import ConnectorManager
+from services.connectors.static import (
+    NewsConnector,
+    YouTubeStaticConnector,
 )
+from services.topic_discovery.models import Topic
 from services.topic_discovery.service import TopicService, create_default_topic_service
+from services.topic_normalization.service import NormalizationService
 
 
-def test_youtube_provider_returns_typed_topics() -> None:
-    """The active MVP provider returns complete topic objects."""
-    topics = YouTubeProvider().discover_topics()
+def test_youtube_static_connector_returns_typed_topics() -> None:
+    """The active MVP connector returns complete topic objects."""
+    topics = YouTubeStaticConnector().fetch_topics()
 
     assert len(topics) == 3
     assert all(isinstance(topic, Topic) for topic in topics)
@@ -19,16 +20,18 @@ def test_youtube_provider_returns_typed_topics() -> None:
     assert all(topic.title and topic.category and topic.score >= 0 for topic in topics)
 
 
-def test_placeholder_providers_return_no_topics() -> None:
-    """Inactive provider placeholders must not add topic candidates."""
-    assert RedditProvider().discover_topics() == []
-    assert NewsProvider().discover_topics() == []
+def test_news_connector_returns_no_topics() -> None:
+    """The inactive news connector placeholder must not add topics."""
+    assert NewsConnector().fetch_topics() == []
 
 
-def test_topic_service_aggregates_configured_providers() -> None:
-    """The service owns provider aggregation rather than the API route."""
+def test_topic_service_uses_the_connector_manager() -> None:
+    """The service delegates connector execution to its manager."""
     service = TopicService(
-        providers=(YouTubeProvider(), RedditProvider(), NewsProvider())
+        connector_manager=ConnectorManager(
+            connectors=(YouTubeStaticConnector(), NewsConnector())
+        ),
+        normalization_service=NormalizationService(),
     )
 
     topics = service.discover_topics()
@@ -41,6 +44,6 @@ def test_topic_service_aggregates_configured_providers() -> None:
     ]
 
 
-def test_default_service_configures_the_sprint_one_providers() -> None:
-    """The default composition includes active and placeholder providers."""
-    assert len(create_default_topic_service().discover_topics()) == 3
+def test_default_service_configures_the_sprint_one_connectors() -> None:
+    """The default composition is created without executing live connectors."""
+    assert isinstance(create_default_topic_service(), TopicService)

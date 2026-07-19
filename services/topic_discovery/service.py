@@ -1,37 +1,42 @@
 """Business logic for discovering content topics."""
 
-from collections.abc import Sequence
-
-from services.topic_discovery.models import Topic
-from services.topic_discovery.providers import (
-    NewsProvider,
-    RedditProvider,
-    TopicProvider,
-    YouTubeProvider,
+from services.connectors.manager import ConnectorManager
+from services.connectors.reddit import RedditConnector
+from services.connectors.static import (
+    NewsConnector,
+    YouTubeStaticConnector,
 )
+from services.topic_normalization.models import NormalizedTopic
+from services.topic_normalization.service import NormalizationService
 
 
 class TopicService:
-    """Aggregate topic candidates from configured discovery providers."""
+    """Discover and normalize topic candidates from registered connectors."""
 
-    def __init__(self, providers: Sequence[TopicProvider]) -> None:
-        """Create the service with the providers it should query."""
-        self._providers = providers
+    def __init__(
+        self,
+        connector_manager: ConnectorManager,
+        normalization_service: NormalizationService,
+    ) -> None:
+        """Create the service with connector and normalization dependencies."""
+        self._connector_manager = connector_manager
+        self._normalization_service = normalization_service
 
-    def discover_topics(self) -> list[Topic]:
-        """Collect topic candidates without applying AI-based ranking."""
-        topics: list[Topic] = []
-        for provider in self._providers:
-            topics.extend(provider.discover_topics())
-        return topics
+    def discover_topics(self) -> list[NormalizedTopic]:
+        """Collect and deterministically normalize topic candidates without ranking."""
+        topics = self._connector_manager.collect_topics()
+        return self._normalization_service.normalize_topics(topics)
 
 
 def create_default_topic_service() -> TopicService:
-    """Create the Sprint 1 service with all available provider slots."""
+    """Create the default service with the registered Sprint 1 connectors."""
     return TopicService(
-        providers=(
-            YouTubeProvider(),
-            RedditProvider(),
-            NewsProvider(),
-        )
+        connector_manager=ConnectorManager(
+            connectors=(
+                YouTubeStaticConnector(),
+                RedditConnector(),
+                NewsConnector(),
+            )
+        ),
+        normalization_service=NormalizationService(),
     )
