@@ -12,6 +12,14 @@ The repository roadmap identifies the following planned areas, ordered by sprint
 6. Analytics Engine
 7. Forge Brain
 
+## FG-003: Topic Discovery Engine (MVP)
+
+- Status: Complete
+- Related sprint: Sprint 1
+- Description: Return YouTube topic candidates through a modular provider-based service.
+- Delivered: Static YouTube topics; Reddit and news provider placeholders; typed API response; unit tests.
+- Deferred: External APIs and AI-based ranking.
+
 ## Current Backlog Detail
 
 Detailed backlog items, priority, owners, estimates, dependencies, and acceptance criteria are _to be defined_.
