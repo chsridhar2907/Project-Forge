@@ -1,35 +1,63 @@
-# Virtual Environment
-.venv/
+# ==========================================================
+# Project Forge - Git Ignore
+# ==========================================================
 
+# --------------------------
+# Virtual Environments
+# --------------------------
+.venv/
+venv/
+env/
+ENV/
+
+# --------------------------
 # Python
+# --------------------------
 __pycache__/
 *.py[cod]
 *.pyo
+*.pyc
 
-# Environment Variables
-.env
-
-# IDE
-.vscode/
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Logs
-*.log
-
-# Pytest
+# --------------------------
+# Python Tool Caches
+# --------------------------
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
+# --------------------------
 # Coverage
+# --------------------------
 .coverage
 htmlcov/
 
-# Build
-dist/
+# --------------------------
+# Build Artifacts
+# --------------------------
 build/
+dist/
 *.egg-info/
 
-# Poetry
-poetry.lock
+# --------------------------
+# Environment Variables
+# --------------------------
+.env
+
+# --------------------------
+# IDE
+# --------------------------
+.vscode/
+
+# --------------------------
+# Operating System Files
+# --------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+.AppleDouble
+.LSOverride
+
+# --------------------------
+# Logs
+# --------------------------
+*.log
