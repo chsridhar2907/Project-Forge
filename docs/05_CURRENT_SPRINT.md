@@ -16,6 +16,7 @@ Return useful YouTube content ideas using free data sources. The Sprint 1 MVP cu
 - Topic candidates include title, source, category, and score.
 - `GET /topics/` returns a success status, topic count, and typed topic objects.
 - Basic unit tests cover the providers and service aggregation.
+- FG-003.1 API contract tests verify the `GET /topics/` HTTP status and response schema.
 
 ## Deferred Scope
 
